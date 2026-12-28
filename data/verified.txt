@@ -1,0 +1,2 @@
+# Words a fluent reader has checked in full: spellings, both meanings and the example.
+# Add one Roman spelling per line, exactly as in words.psv. Everything else is shown as unverified.
