@@ -1,0 +1,15 @@
+/raw
+/data
+/docs
+/tests
+/scripts
+.github
+.env*
+**/.venv
+**/node_modules
+**/dist
+**/.astro
+**/.mypy_cache
+**/.pytest_cache
+**/.ruff_cache
+**/__pycache__
