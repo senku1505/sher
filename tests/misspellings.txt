@@ -1,0 +1,104 @@
+# word: spellings people type. Hand-written, not generated from the search rules.
+# Lines alternate: 1st, 3rd, 5th... word is the tuning set, the others are held out.
+ishq: ishk, isq, eshq, ishaq
+mohabbat: muhabbat, mohabat, mohobbat, mahabbat
+wafa: vafa, wafaa, waffa
+aashiq: ashiq, aashik, ashique, asheq
+raqeeb: rakib, raqib, rakeeb
+visaal: wisal, visal, wisaal
+hijr: hijar, hizr, hajr
+firaaq: firaq, firak, feraq
+aaghosh: agosh, aghosh, aagosh
+ghamza: gamza, ghamzah, gumza
+taghaful: tagaful, taghafful, tagafful
+rashk: rashq, raskh, rushk
+hasrat: hasrath, husrat, hasarat
+shauq: shok, shauk, shouq, shoq
+tamanna: tamana, tammanna, tamannah
+aarzoo: arzu, aarzu, arzoo, aarju
+khwahish: khwaish, khvahish, khahish, kwahish
+intizaar: intezar, intzaar, intejaar, intazar
+ummeed: umeed, umid, ummid, umeedh
+tavaqqo: tawaqqo, tavakko, tawaqqu
+mushtaaq: mushtaq, mustaq, mushtak
+betaab: betab, baitaab, beytaab
+iztiraab: iztirab, izterab, ijtirab, istiraab
+khalish: khalis, kalish, khaleesh
+gham: gam, ghum, gum
+zakhm: zakham, jakhm, zakhmm
+faryaad: fariyad, faryad, fariyaad, pharyad
+afsos: afsoos, apsos, afsose
+shikwa: shikva, shiqwa, sikwa
+tanhaai: tanhai, tanhayi, tanhaayi, tanhaee
+qana'at: qanaat, kanaat, qanat, kana'at, qinaat
+suroor: surur, saroor, surror, suruur
+khushi: kushi, khusi, khushee
+lutf: luft, lutaf, lutfh
+lazzat: lazat, lajjat, lazzath
+raahat: rahat, raahath, rahatt
+himmat: himat, himmath, hemmat
+hausla: hosla, housla, hawsla, hausala
+jaam: jam, zaam, jaamm
+sharaab: sharab, sarab, shrab
+saaqi: saqi, saki, saaki, saqee
+maikhaana: maikhana, mekhana, mehkhana, maykhana
+khumaar: khumar, kumar, khumaarr
+mehfil: mahfil, mehphil, mehfill, mehfeel
+anjuman: anjumann, anzuman, unjuman
+husn: hussn, husan, husna
+zulf: julf, zulph, zulaf
+chashm: chasm, chashma, chashme
+nigaah: nigah, nighah, negah
+nazzaara: nazara, najara, nazaara, nazzara
+deedaar: didar, deedar, dedar
+jalwa: jalva, jalvah, jalwaa
+andaaz: andaz, andaaj, undaz
+naqaab: nakab, naqab, nakaab
+aaina: aina, ayina, aaeena, aayna
+bahaar: bahar, bahaarr, behaar
+khizaan: khizan, khiza, khijan
+gulistaan: gulistan, gulsitan, golestan
+ghuncha: guncha, ghunchaa, gunchah
+shabnam: shabnum, shubnam, sabnam
+sayyaad: sayyad, saiyad, sayaad, syad
+qafas: kafas, qafus, qufas
+aatish: atish, aatis, aateesh
+shola: shoala, sholaa, shaula
+parwaana: parvana, parwana, parvaana
+charaagh: chirag, charag, chiraagh, chiragh
+khursheed: khurshid, kurshid, khorshed
+aaftaab: aftab, aaftab, aphtab
+dariya: darya, daria, dariyaa
+saahil: sahil, sahel, saheel
+toofaan: tufan, toofan, tuphan
+sehra: sahra, sehraa, sahara
+kaarvaan: karvan, karwan, caravan, kaarwan
+manzil: manjil, manzeel, manzill
+raftaar: raftar, raphtar, rafter
+vatan: watan, vattan, wattan
+rukhsat: ruksat, rukhsath, rukshat
+haqeeqat: hakikat, haqiqat, hakeekat, haqeekat
+tilism: tilisam, talism, tilasm
+wajood: vajud, wajud, vajood
+zindagi: jindagi, zindgi, zindagee, jindgi
+qismat: kismat, qismath, kismet
+qayaamat: kayamat, qayamat, qiyamat, kayaamat
+kaafir: kafir, kaafeer, qafir
+zaahid: zahid, jahid, zaheed
+sajda: sajdah, sijda, sazda
+bandagi: bandgi, bandagee, bandaggi
+jannat: janat, jannath, zannat
+khayaal: khayal, khyal, kayal, khyaal
+tasavvur: tasawwur, tasavur, tasawur
+khwaab: khwab, khaab, khvab, kwab
+etibaar: aitbaar, etbaar, aitbar, itibaar
+junoon: junun, junoun, zunoon
+deewaana: diwana, deewana, divana, dewana
+ghaafil: gafil, ghafil, gaafil
+ghuroor: gurur, guroor, ghurur
+sukhan: sukan, sukhun, sokhan
+ghazal: gazal, ghazl, gajal, ghazall
+aawaaz: awaz, avaz, awaaj, aawaz
+guftagu: guftgu, guftugu, gufthagu, guftagoo
+tasveer: tasvir, taswir, tasweer
+qaasid: kasid, qasid, kaasid
