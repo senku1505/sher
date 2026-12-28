@@ -1,0 +1,25 @@
+[project]
+name = "sher-api"
+version = "1.0.0"
+description = "Hindi and Urdu poetry words, with spelling-tolerant search"
+requires-python = ">=3.13"
+dependencies = ["fastapi>=0.170.0", "rapidfuzz>=4.0.1"]
+
+[dependency-groups]
+dev = ["httpx>=0.29.0", "mypy>=2.5.0", "pytest>=9.2.0", "ruff>=0.17.8", "uvicorn>=0.58.0"]
+
+[tool.vercel]
+entrypoint = "main:app"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["../tests"]
+pythonpath = [".", "../scripts"]
