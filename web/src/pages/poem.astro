@@ -1,0 +1,34 @@
+---
+import Page from "../layouts/Page.astro";
+const couplet = "dil-e-nadan tujhe hua kya hai\naakhir is dard ki dava kya hai\nham hain mushtaq aur vo bezaar\nya ilahi ye maajra kya hai";
+---
+
+<Page
+  title="Read a poem · Sher"
+  description="Paste a Hindi or Urdu poem and choose any underlined word to see what it means."
+>
+  <h1>Read a poem</h1>
+  <form id="poem-form">
+    <label for="poem">Paste a line or a whole poem, in Roman, Hindi or Urdu script</label>
+    <textarea id="poem" rows="5" maxlength="5000" dir="auto" spellcheck="false"></textarea>
+    <div class="actions">
+      <button id="explain" class="primary" type="submit">Explain the words</button>
+      <button id="sample" type="button" data-text={couplet}>Try two couplets by Ghalib</button>
+    </div>
+  </form>
+  <p id="status" class="status" role="status"></p>
+  <div id="reading" class="reading" hidden>
+    <div id="verse" class="verse jadval"></div>
+    <aside id="panel" class="panel" aria-label="Meaning" hidden>
+      <button id="close" type="button">Close</button>
+      <div id="meaning" aria-live="polite"></div>
+    </aside>
+  </div>
+  <p class="note">
+    Your text is sent to Sher to look up the words. It isn’t stored.
+  </p>
+</Page>
+
+<script>
+  import "../scripts/poem";
+</script>

@@ -1,0 +1,88 @@
+---
+import type { GetStaticPaths } from "astro";
+import WordRow from "../../components/WordRow.astro";
+import data from "../../data/words.json";
+import Page from "../../layouts/Page.astro";
+import type { Word } from "../../scripts/types";
+
+// Astro runs this on its own before the rest of the page, so it can only use imports.
+export const getStaticPaths = (() =>
+  data.map((word) => ({ params: { slug: word.slug }, props: { word } }))) satisfies GetStaticPaths;
+
+interface Props {
+  word: Word;
+}
+const { word } = Astro.props;
+const words: Word[] = data;
+const related = word.related.flatMap((slug) => words.find((w) => w.slug === slug) ?? []);
+
+/** Split a line around the word so that it can be picked out in red. */
+const marks = "[\\u064b-\\u065f\\u0670]*";
+const pattern = new RegExp(`(?<![ء-ۓ])(${[...word.urdu].join(marks)}${marks})(?![ء-ۓ])`);
+const parts = (line: string) => line.split(pattern);
+---
+
+<Page
+  title={`${word.roman} (${word.devanagari}, ${word.urdu}) meaning · Sher`}
+  description={`${word.roman}: ${word.english}. ${word.hindi}.`}
+>
+  <article>
+    <header class="entry jadval">
+      <p class="entry-urdu" lang="ur" dir="rtl">{word.urdu}</p>
+      <h1>{word.roman}</h1>
+      <p class="entry-devanagari" lang="hi">{word.devanagari}</p>
+    </header>
+
+    <dl class="facts">
+      <div><dt>Meaning</dt><dd>{word.english}</dd></div>
+      <div><dt lang="hi">अर्थ</dt><dd lang="hi">{word.hindi}</dd></div>
+      <div><dt>Part of speech</dt><dd>{word.part_of_speech}</dd></div>
+      <div><dt>Origin</dt><dd>{word.origin ?? "Not recorded yet"}</dd></div>
+    </dl>
+
+    {
+      word.example && (
+        <figure class="couplet">
+          <blockquote lang="ur" dir="rtl">
+            {word.example.lines.map((line) => (
+              <p>{parts(line).map((part, i) => (i % 2 ? <mark>{part}</mark> : part))}</p>
+            ))}
+          </blockquote>
+          <figcaption>
+            {word.example.poet}, <a href={word.example.url}>from the Divan-e-Ghalib on Wikisource</a>
+          </figcaption>
+        </figure>
+      )
+    }
+
+    <section aria-labelledby="related">
+      <h2 id="related">Related words</h2>
+      <ul class="rows">{related.map((other) => <WordRow word={other} />)}</ul>
+    </section>
+
+    <section class="provenance" aria-labelledby="sources">
+      <h2 id="sources">Sources</h2>
+      {
+        !word.verified && (
+          <p>
+            <strong>Unverified.</strong> The Hindi meaning and Roman spelling were drafted with AI
+            help, and a fluent reader has not checked this entry yet.
+          </p>
+        )
+      }
+      <ul>
+        {
+          word.sources.map((source) => (
+            <li>
+              <a href={source.url}>{source.name}</a> ({source.licence}): {source.covers}
+            </li>
+          ))
+        }
+      </ul>
+      {word.sources.length === 0 && <p>No outside source has been found for this entry yet.</p>}
+      <p>
+        <a href="https://github.com/senku1505/sher/blob/main/data/words.psv">Suggest a correction</a>
+      </p>
+    </section>
+  </article>
+</Page>

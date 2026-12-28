@@ -1,0 +1,16 @@
+---
+import type { Word } from "../scripts/types";
+interface Props {
+  word: Word;
+}
+const { word } = Astro.props;
+---
+
+<li>
+  <a class="row" href={`/words/${word.slug}`}>
+    <span class="row-roman">{word.roman}</span>
+    <span class="row-devanagari" lang="hi">{word.devanagari}</span>
+    <span class="row-english">{word.english}</span>
+    <span class="row-urdu" lang="ur" dir="rtl">{word.urdu}</span>
+  </a>
+</li>

@@ -1,0 +1,23 @@
+---
+import WordRow from "../components/WordRow.astro";
+import words from "../data/words.json";
+import Page from "../layouts/Page.astro";
+import { themes } from "../themes";
+---
+
+<Page
+  title="All words · Sher"
+  description={`All ${words.length} Hindi and Urdu poetry words in Sher, grouped by theme.`}
+>
+  <h1>All {words.length} words</h1>
+  {
+    Object.entries(themes).map(([theme, label]) => (
+      <section aria-labelledby={theme}>
+        <h2 id={theme}>{label}</h2>
+        <ul class="rows">
+          {words.filter((w) => w.theme === theme).map((word) => <WordRow word={word} />)}
+        </ul>
+      </section>
+    ))
+  }
+</Page>

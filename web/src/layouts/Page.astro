@@ -1,0 +1,60 @@
+---
+import "@fontsource/tiro-devanagari-hindi/400.css";
+import "@fontsource/tiro-devanagari-hindi/400-italic.css";
+import "@fontsource/noto-nastaliq-urdu/arabic-400.css";
+import nastaliq from "@fontsource/noto-nastaliq-urdu/files/noto-nastaliq-urdu-arabic-400-normal.woff2?url";
+import latin from "@fontsource/tiro-devanagari-hindi/files/tiro-devanagari-hindi-latin-400-normal.woff2?url";
+import "../styles.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const path = Astro.url.pathname.replace(/(.)\/$/, "$1");
+const links = [
+  ["/words", "All words"],
+  ["/poem", "Read a poem"],
+  ["/api", "API"],
+] as const;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={nastaliq} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="name" href="/">Sher <span lang="ur" dir="rtl">شعر</span></a>
+      <nav aria-label="Main">
+        {
+          links.map(([href, label]) => (
+            <a href={href} aria-current={path === href ? "page" : undefined}>
+              {label}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <p>
+        Word data is <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, built
+        from Wiktionary and Urdu Wikisource. <a href="https://github.com/senku1505/sher">Code and data
+        on GitHub</a>.
+      </p>
+    </footer>
+  </body>
+</html>

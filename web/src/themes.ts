@@ -1,0 +1,21 @@
+/** The themes in data/words.psv, with the heading each is shown under. */
+export const themes: Record<string, string> = {
+  love: "Love and the beloved",
+  longing: "Longing and hope",
+  grief: "Grief and complaint",
+  joy: "Joy and calm",
+  tavern: "Wine and gatherings",
+  beauty: "Beauty and seeing",
+  garden: "The garden",
+  fire: "Fire and light",
+  water: "Water",
+  journey: "Desert and journey",
+  world: "World and sky",
+  being: "Life and death",
+  faith: "Faith and doubt",
+  mind: "Thought and madness",
+  word: "Speech and writing",
+  time: "Time of day",
+  blade: "Captivity and the sword",
+  remedy: "Illness and remedy",
+};

@@ -1,0 +1,180 @@
+/* A manuscript page: cool paper, lapis ruling (the "jadval"), key words in red. */
+:root {
+  --paper: #eef2ef;
+  --sheet: #f8faf8;
+  --ink: #17242b;
+  --soft: #4a5a62;
+  --line: #c3cecb;
+  --lapis: #1f4e8c;
+  --red: #a02c36;
+  --text: "Tiro Devanagari Hindi", Georgia, serif;
+  --urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #10191e;
+    --sheet: #172329;
+    --ink: #e3eae6;
+    --soft: #a3b2b5;
+    --line: #34454d;
+    --lapis: #94b9ea;
+    --red: #f0989a;
+  }
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.5rem); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  line-height: 1.55;
+}
+h1, h2, h3 { font-weight: 400; line-height: 1.2; margin: 0; text-wrap: balance; }
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.25rem; margin: 2.5rem 0 0.75rem; scroll-margin-top: 1rem; }
+p { margin: 0.75rem 0; max-width: 38rem; }
+ul { list-style: none; margin: 0; padding: 0; }
+dl, dd, figure, blockquote { margin: 0; }
+a { color: var(--lapis); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--lapis); outline-offset: 2px; }
+/* Nastaliq slopes down across a word, so it needs far more line height than other scripts. */
+[lang="ur"] { font-family: var(--urdu); line-height: 2.3; }
+code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.85em; }
+code { overflow-wrap: anywhere; }
+pre { overflow-x: auto; padding: 1rem; background: var(--sheet); border: 1px solid var(--line); }
+
+.skip { position: absolute; left: -999px; padding: 0.75rem 1rem; background: var(--sheet); }
+.skip:focus { left: 1rem; top: 1rem; z-index: 2; }
+.top, main, footer { width: 100%; max-width: 50rem; margin-inline: auto; padding-inline: 1rem; }
+main { flex: 1; padding-block: 1.5rem 3rem; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; padding-block: 0.5rem; }
+.top a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+.top nav { display: flex; gap: 0.75rem; }
+.top nav a { color: var(--ink); text-decoration: none; }
+.top nav a:hover, .top nav a[aria-current] { color: var(--lapis); text-decoration: underline; }
+.name { gap: 0.5rem; color: var(--ink); font-size: 1.3rem; text-decoration: none; }
+.name [lang="ur"] { color: var(--red); font-size: 1rem; line-height: 2; }
+footer { border-top: 1px solid var(--line); padding-block: 0.5rem 1.5rem; color: var(--soft); font-size: 0.85rem; }
+
+.note { color: var(--soft); font-size: 0.9rem; }
+.status { min-height: 1.55em; color: var(--soft); }
+.status:empty { margin-block: 0; }
+#browse section:first-child h2 { margin-top: 0.5rem; }
+#poem-form { margin-top: 0.75rem; }
+
+/* The double ruled frame around the text block of a manuscript. */
+.jadval { background: var(--sheet); border: 4px double var(--lapis); padding: 1.25rem; }
+
+.search h1 { margin-bottom: 0.75rem; }
+input, textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--soft);
+  border-radius: 0;
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  padding: 0.6rem 0.8rem;
+}
+input { min-height: 3.25rem; font-size: 1.35rem; }
+textarea { margin-top: 0.5rem; line-height: 1.8; resize: vertical; }
+button {
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--lapis);
+  border-radius: 0;
+  background: transparent;
+  color: var(--lapis);
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+button.primary { background: var(--lapis); color: var(--paper); }
+button:disabled { opacity: 0.6; cursor: progress; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+
+.rows { border-top: 1px solid var(--line); }
+.rows:empty { border: 0; }
+.rows li { border-bottom: 1px solid var(--line); }
+.row {
+  display: grid;
+  grid-template-columns: 9rem 7rem 1fr auto;
+  align-items: center;
+  gap: 0 1rem;
+  min-height: 3.25rem;
+  padding-inline: 0.25rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.row:hover { background: var(--sheet); }
+.row:hover .row-roman { text-decoration: underline; }
+.row-roman { color: var(--lapis); font-size: 1.1rem; }
+.row-english { color: var(--soft); }
+.row-urdu { font-size: 1.15rem; padding-bottom: 0.5rem; }
+
+.themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 0 1.5rem; }
+.themes a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; border-bottom: 1px solid var(--line); text-decoration: none; }
+.themes a:hover { text-decoration: underline; }
+
+#today { min-height: 15rem; display: grid; align-items: center; }
+.card { text-align: center; }
+.card + .card { margin-top: 1rem; border-top: 1px solid var(--line); }
+.card p { margin: 0; max-width: none; }
+.card .card-urdu { font-size: 2.25rem; line-height: 2.1; }
+.card-roman { font-size: 1.4rem; }
+.card-roman a { display: inline-flex; align-items: center; min-height: 44px; }
+.card-devanagari { font-size: 1.15rem; }
+.card .card-english { margin-top: 0.5rem; }
+.card-hindi { color: var(--soft); }
+
+.entry { text-align: center; }
+.entry p { margin: 0; max-width: none; }
+.entry-urdu { font-size: clamp(3rem, 12vw, 4.5rem); line-height: 2 !important; }
+.entry h1 { font-size: 2rem; }
+.entry-devanagari { font-size: 1.5rem; }
+.facts { margin-top: 1.5rem; }
+.facts div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding-block: 0.5rem; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--soft); }
+.couplet { margin-top: 2.5rem; text-align: center; }
+.couplet p { max-width: none; margin: 0; font-size: clamp(1.15rem, 4.6vw, 1.6rem); line-height: 2.5; text-wrap: balance; }
+.couplet mark { background: none; color: var(--red); }
+.couplet figcaption { margin-top: 0.5rem; color: var(--soft); font-size: 0.9rem; }
+.provenance { font-size: 0.9rem; }
+.provenance li { padding-block: 0.4rem; overflow-wrap: anywhere; }
+
+.reading { display: grid; gap: 1.25rem; align-items: start; margin-block: 1rem; }
+.verse p { max-width: none; margin: 0; min-height: 1.5rem; font-size: 1.2rem; line-height: 46px; overflow-wrap: anywhere; }
+.verse p:dir(rtl) { font-family: var(--urdu); line-height: 2.8; }
+.known { scroll-margin-top: 5rem; min-width: 44px; padding: 0 0.15rem; border: 0; color: var(--red); line-height: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+.known[aria-expanded="true"] { background: var(--red); color: var(--sheet); text-decoration: none; }
+.panel { background: var(--sheet); border: 1px solid var(--line); padding: 0.5rem 1rem 1rem; }
+.panel > button { display: block; margin-left: auto; border: 0; padding-inline: 0.5rem; }
+.routes div { padding-block: 0.5rem; border-bottom: 1px solid var(--line); }
+.routes dt a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (min-width: 48rem) {
+  .reading:has(.panel:not([hidden])) { grid-template-columns: 1fr 17rem; }
+  .panel { position: sticky; top: 1rem; }
+}
+@media (max-width: 47.99rem) {
+  .row { grid-template-columns: 1fr auto; padding-block: 0.4rem; }
+  .row-roman { grid-area: 1 / 1; }
+  .row-devanagari { display: none; }
+  .row-english { grid-area: 2 / 1; font-size: 0.95rem; }
+  .row-urdu { grid-area: 1 / 2 / 3 / 3; font-size: 1.25rem; }
+  .facts div { grid-template-columns: 7rem 1fr; }
+  .jadval { padding: 1rem; }
+  /* On a phone the meaning sits at the bottom of the screen, so the poem keeps its place. */
+  .panel { position: fixed; inset: auto 0 0; z-index: 1; max-height: 60vh; overflow-y: auto; border-width: 4px 0 0; border-style: double; border-color: var(--lapis); padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+  body:has(.panel:not([hidden])) main { padding-bottom: 60vh; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root { scroll-behavior: smooth; }
+}

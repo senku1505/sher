@@ -1,0 +1,44 @@
+---
+import Page from "../layouts/Page.astro";
+const base = Astro.site?.origin;
+const routes = [
+  ["/v1/search?q=kanaat", "Search by any spelling, any of the three scripts, or a meaning"],
+  ["/v1/words/qanaat", "One word"],
+  ["/v1/words?theme=garden&limit=5", "List words, optionally by theme"],
+  ["/v1/random", "A random word"],
+  ["/v1/word-of-the-day", "The same word for everyone, changing at midnight in India"],
+] as const;
+---
+
+<Page title="API · Sher" description="A free JSON API for Hindi and Urdu poetry words. No key needed.">
+  <h1>API</h1>
+  <p>
+    Free JSON, no key, callable from any website. The <a href="/v1/docs">full reference</a> lets you try
+    each request.
+  </p>
+  <dl class="routes">
+    {
+      routes.map(([path, purpose]) => (
+        <div>
+          <dt><a href={path}><code>{path}</code></a></dt>
+          <dd>{purpose}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <h2>Explain a line</h2>
+  <p>Send up to 5,000 characters. You get the line back in pieces, with the entry for each known word.</p>
+  <pre tabindex="0"><code>{`curl ${base}/v1/explain \\
+  -H 'Content-Type: application/json' \\
+  -d '{"text": "aakhir is dard ki dava kya hai"}'`}</code></pre>
+  <h2>Limits and credit</h2>
+  <p>
+    About 120 requests a minute per visitor. Past that you get a 429 with a <code>Retry-After</code>
+    header. Lists take <code>limit</code> (up to 100) and <code>offset</code>.
+  </p>
+  <p>
+    The data is CC BY-SA 4.0, so credit Sher and the sources listed on each word, and share changes
+    under the same licence. Entries with <code>"verified": false</code> haven’t been checked by a fluent
+    reader.
+  </p>
+</Page>

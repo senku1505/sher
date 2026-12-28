@@ -1,0 +1,57 @@
+---
+import words from "../data/words.json";
+import Page from "../layouts/Page.astro";
+import { themes } from "../themes";
+---
+
+<Page
+  title="Sher: Hindi and Urdu poetry words"
+  description="Look up Hindi and Urdu poetry words in any spelling, with meanings and lines from Ghalib."
+>
+  <form class="search" role="search" action="/">
+    <h1><label for="q">Look up a word from a poem</label></h1>
+    <input
+      id="q"
+      name="q"
+      type="search"
+      maxlength="80"
+      autocomplete="off"
+      autocapitalize="none"
+      spellcheck="false"
+      aria-describedby="hint"
+    />
+    <p id="hint" class="note">
+      Spell it how it sounds: qanaat, kanaat and qana’at all work. So do Hindi, Urdu and English
+      meanings.
+    </p>
+  </form>
+  <p id="status" class="status" role="status"></p>
+  <ul id="results" class="rows"></ul>
+
+  <div id="browse">
+    <section aria-labelledby="today-title">
+      <h2 id="today-title">Word of the day</h2>
+      <div id="today" class="jadval" aria-busy="true"><p class="note">Loading today’s word…</p></div>
+      <noscript><p class="note">Search needs JavaScript. You can still browse all words.</p></noscript>
+    </section>
+    <section aria-labelledby="themes-title">
+      <h2 id="themes-title">Browse by theme</h2>
+      <ul class="themes">
+        {
+          Object.entries(themes).map(([theme, label]) => (
+            <li>
+              <a href={`/words#${theme}`}>
+                {label} <span class="note">{words.filter((w) => w.theme === theme).length}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</Page>
+
+<script>
+  import "../scripts/search";
+  import "../scripts/today";
+</script>
